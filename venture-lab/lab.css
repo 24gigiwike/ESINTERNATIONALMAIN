@@ -115,6 +115,42 @@ button, input { font: inherit; }
   font-weight: 800;
 }
 
+.lab-home-float {
+  position: fixed;
+  z-index: 45;
+  top: 50%;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 156px;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--green);
+  box-shadow: 0 4px 14px rgba(4, 44, 24, 0.12);
+  text-decoration: none;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.lab-home-float span {
+  display: block;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lab-home-float:hover {
+  background: var(--paper);
+  color: var(--purple);
+  transform: translate(3px, -50%);
+}
+
 .lab-toggle {
   display: none;
   align-items: center;
@@ -619,7 +655,19 @@ button, input { font: inherit; }
 @media (max-width: 900px) {
   :root { --lab-gutter: 32px; }
 
-  .lab-header-inner { position: relative; }
+  .lab-header-inner {
+    position: relative;
+    gap: 8px;
+  }
+
+  .lab-brand { gap: 8px; }
+  .lab-brand img { width: 52px; }
+
+  .lab-home-link {
+    flex: 0 1 112px;
+    padding: 4px;
+    font-size: 12px;
+  }
 
   .lab-toggle { display: inline-flex; }
 
@@ -662,6 +710,34 @@ button, input { font: inherit; }
 @media (max-width: 600px) {
   :root { --lab-gutter: 20px; }
 
+  .lab-home-float {
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    width: auto;
+    height: 44px;
+    padding: 0 12px;
+    border-left: 1px solid var(--line);
+    border-radius: 6px;
+    transform: none;
+  }
+
+  .lab-home-float span { transform: none; }
+  .lab-main { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .lab-footer-inner { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+
+  .lab-header-inner { gap: 4px; }
+  .lab-brand { gap: 5px; }
+  .lab-brand img { width: 40px; }
+  .lab-brand-org { font-size: 9px; letter-spacing: 0.08em; }
+  .lab-brand-name { font-size: 15px; }
+
+  .lab-home-link {
+    flex-basis: 84px;
+    padding: 3px;
+    font-size: 11px;
+  }
+
   .lab-toolbar,
   .lab-filter-stack {
     flex-direction: column;
@@ -685,6 +761,7 @@ button, input { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lab-home-float,
   .lab-nav a,
   .lab-card,
   .lab-toggle-box span { transition: none; }
