@@ -46,6 +46,10 @@
     return item.type === "course" && item.developedBy === "ES International" ? "courses" : "resources";
   }
 
+  function displayType(item) {
+    return libraryOf(item) === "courses" ? "Course" : "External Resource";
+  }
+
   function inLibrary(item, name) {
     var esCourse = item.type === "course" && item.developedBy === "ES International";
     if (name === "courses") return esCourse;
@@ -134,11 +138,11 @@
     var youtubeId = safeYouTubeId(item.youtubeId);
     var media = youtubeId
       ? '<img class="lab-thumb" src="https://i.ytimg.com/vi/' + esc(youtubeId) + '/hqdefault.jpg" alt="" width="480" height="360">'
-      : '<div class="lab-cover"><span>' + esc(typeName(item.type)) + "</span><strong>" + esc(item.publisher || "External") + "</strong></div>";
+      : '<div class="lab-cover"><span>' + esc(displayType(item)) + "</span><strong>" + esc(item.publisher || "External") + "</strong></div>";
     var source = [item.access, item.publisher].filter(Boolean).join(" · ");
     return '<a class="lab-card" href="' + esc(buildHash(kind, item.id)) + '">' +
       media +
-      '<p class="lab-kicker">' + esc(typeName(item.type)) + "</p>" +
+      '<p class="lab-kicker">' + esc(displayType(item)) + "</p>" +
       "<h3>" + esc(item.title) + "</h3>" +
       "<p>" + esc(item.summary) + "</p>" +
       (source ? '<p class="lab-source">' + esc(source) + "</p>" : "") +
@@ -217,7 +221,8 @@
 
   function facts(item) {
     var rows = [
-      ["Type", typeName(item.type)],
+      ["Type", displayType(item)],
+      ["Format", libraryOf(item) === "resources" ? typeName(item.type) : ""],
       ["Category", categoryLabel(item)],
       ["Publisher", item.publisher || ""],
       ["Access", item.access || ""],
@@ -248,7 +253,7 @@
   function detailShell(route, item, backName, backLabel, body) {
     return '<a class="lab-back" href="' + esc(buildHash(backName, "", route.q, route.category, route.type)) + '">' + esc(backLabel) + "</a>" +
       '<article class="lab-detail">' +
-      '<p class="lab-kicker">' + esc(typeName(item.type)) + "</p>" +
+      '<p class="lab-kicker">' + esc(displayType(item)) + "</p>" +
       "<h1>" + esc(item.title) + "</h1>" +
       body +
       facts(item) +
@@ -272,7 +277,7 @@
     var download = file
       ? '<p class="lab-actions"><a class="lab-button" href="' + esc(file) + '" download>' + esc(item.fileLabel || "Download") + "</a></p>"
       : "";
-    var cover = '<div class="lab-cover"><span>' + esc(typeName(item.type)) + "</span><strong>" + esc(item.publisher || "Document") + "</strong></div>";
+    var cover = '<div class="lab-cover"><span>' + esc(displayType(item)) + "</span><strong>" + esc(item.publisher || "Document") + "</strong></div>";
     return detailShell(route, item, "resources", "All resources", cover + download);
   }
 
@@ -298,7 +303,7 @@
     }).join("");
     var about = [
       "ES Venture Lab is driven by the belief that young people should encounter technology, entrepreneurship and design early enough to discover their interests, develop practical abilities and understand the opportunities available to them.",
-      "It is a learning and exposure space designed around Technology, Entrepreneurship, and Design & Creativity. The Resources library gathers e-books, external courses, videos, toolkits and research from universities, open publishers and established organisations.",
+      "It is a learning and exposure space designed around Technology, Entrepreneurship, and Design & Creativity. The Resources library gathers e-books, courses, videos, toolkits and research from universities, open publishers and established organisations.",
       "Beyond providing learning materials, Venture Lab seeks to nurture curiosity, creative thinking, confidence and an entrepreneurial mindset. It encourages young people to explore new ideas, understand how industries evolve and begin developing the skills needed to participate in shaping the future.",
       "At its heart, ES Venture Lab is about making early exposure meaningful: helping young people move from curiosity to exploration, from exploration to learning, and from learning towards purposeful opportunities. The Lab does not register learners, sell courses or track progress. Each resource opens with its original publisher."
     ];

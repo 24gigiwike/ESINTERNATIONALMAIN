@@ -1,7 +1,7 @@
 /* ES Venture Lab catalogue.
    Pages CMS can later map onto this same shape.
    categories[]: { id, name }
-   types[]: { id, name } — course, external-course, ebook, pdf, video, report, toolkit, research
+   types[]: { id, name } — course, course-material, ebook, pdf, video, report, toolkit, research
    items[]: {
      id, title, summary, description,
      categories[] (subject ids), type, publisher, access, action, url,
@@ -19,7 +19,7 @@ window.LAB_CONTENT = {
   ],
   types: [
     { id: "course", name: "Course" },
-    { id: "external-course", name: "External course" },
+    { id: "course-material", name: "Course material" },
     { id: "ebook", name: "Ebook" },
     { id: "pdf", name: "PDF" },
     { id: "video", name: "Video" },
@@ -34,7 +34,7 @@ window.LAB_CONTENT = {
       summary: "A free introductory course on how leadership and followership work, and how to develop your own practice.",
       description: "The Open University’s OpenLearn course looks at leadership styles, the skills leaders use, and why followership matters. You can start it without an account. A free OpenLearn registration is only needed if you want to save progress or earn the statement of participation.",
       categories: [],
-      type: "external-course",
+      type: "course-material",
       publisher: "The Open University",
       access: "Free",
       action: "Explore",
@@ -47,7 +47,7 @@ window.LAB_CONTENT = {
       summary: "Mozilla’s free, structured path for learning how the web is built, from a first page to core front-end skills.",
       description: "Learn Web Development on MDN is a set of tutorials, challenges and guides maintained by the MDN community. No payment or account is required to read the material and use the examples.",
       categories: ["technology"],
-      type: "external-course",
+      type: "course-material",
       publisher: "MDN (Mozilla)",
       access: "Free",
       action: "Explore",
@@ -60,7 +60,7 @@ window.LAB_CONTENT = {
       summary: "A free MIT OpenCourseWare collection of introductory programming courses and teaching materials.",
       description: "MIT OpenCourseWare gathers introductory programming courses you can study at your own pace. Open an individual course on OCW for its materials, licence and any notes about reuse. This entry links to the collection, not to a single class.",
       categories: ["technology"],
-      type: "external-course",
+      type: "course-material",
       publisher: "MIT OpenCourseWare",
       access: "Free",
       action: "Explore",
@@ -115,7 +115,7 @@ window.LAB_CONTENT = {
       summary: "A free OpenLearn course on using creativity, composition and visual thinking to work through design problems.",
       description: "Design Thinking, from The Open University, is a free course with downloadable material. The course page lists Word and PDF versions. You can open the course without signing up. Registration is optional, for saving progress and a free statement of participation.",
       categories: ["design"],
-      type: "external-course",
+      type: "course-material",
       publisher: "The Open University",
       access: "Free",
       action: "Explore",
@@ -130,7 +130,7 @@ window.LAB_CONTENT = {
       categories: ["design"],
       type: "toolkit",
       publisher: "IDEO.org",
-      access: "External resource",
+      access: "External Resource",
       action: "Explore",
       url: "https://www.ideo.org/tools",
       added: "2026-11-13"
