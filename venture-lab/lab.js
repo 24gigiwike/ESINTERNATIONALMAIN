@@ -43,15 +43,13 @@
   }
 
   function libraryOf(item) {
-    if (item.type === "course") return "courses";
-    if (item.type === "video") return "videos";
-    return "resources";
+    return item.type === "course" && item.developedBy === "ES International" ? "courses" : "resources";
   }
 
   function inLibrary(item, name) {
-    if (name === "courses") return item.type === "course";
-    if (name === "videos") return item.type === "video";
-    if (name === "resources") return item.type !== "course" && item.type !== "video";
+    var esCourse = item.type === "course" && item.developedBy === "ES International";
+    if (name === "courses") return esCourse;
+    if (name === "resources") return !esCourse;
     return true;
   }
 
@@ -203,11 +201,11 @@
     var found = base.filter(function (item) { return matches(item, route.q, route.category, route.type); });
     var heading = route.category ? categoryName(route.category) : (route.type ? typeName(route.type) : noun.charAt(0).toUpperCase() + noun.slice(1));
     var lead = name === "courses"
-      ? "Courses and structured learning paths from universities and open publishers. Each card states how to open it."
-      : name === "videos"
-        ? "Talks and collections. A single YouTube film plays on this page. Every film can also be opened on the publisher’s site."
-        : "Textbooks, toolkits, reports and research. Reading and download links go to the original publisher.";
-    var none = route.q
+      ? "Courses developed and delivered by ES International."
+      : "External learning materials, including e-books, courses, videos, guides and research. Links open on the original publisher’s site.";
+    var none = name === "courses" && !base.length
+      ? "ES International courses will appear here when they are available."
+      : route.q
       ? "Nothing matches that search."
       : "Nothing matches these filters.";
     return "<header><p class=\"lab-kicker\">Library</p><h1>" + esc(heading) + "</h1>" +
@@ -261,25 +259,15 @@
 
   function courseDetail(route) {
     var item = byId(items(), route.id);
-    if (!item || item.type !== "course") return missing("courses", "Courses");
+    if (!item || item.type !== "course" || item.developedBy !== "ES International") return missing("courses", "Courses");
     var materials = (item.materials || []).map(materialLink).join("");
     var extra = materials ? "<h2>Learning materials</h2><ul class=\"lab-materials\">" + materials + "</ul>" : "";
     return detailShell(route, item, "courses", "All courses", extra);
   }
 
-  function videoDetail(route) {
-    var item = byId(items(), route.id);
-    if (!item || item.type !== "video") return missing("videos", "Videos");
-    var youtubeId = safeYouTubeId(item.youtubeId);
-    var player = youtubeId
-      ? '<div class="lab-player"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(youtubeId) + '" title="' + esc(item.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
-      : '<p class="lab-unavailable">This entry is a collection, so it is not embedded as a single film. Use Watch to open it on the publisher’s site.</p>';
-    return detailShell(route, item, "videos", "All videos", player);
-  }
-
   function resourceDetail(route) {
     var item = byId(items(), route.id);
-    if (!item || item.type === "course" || item.type === "video") return missing("resources", "Resources");
+    if (!item || (item.type === "course" && item.developedBy === "ES International")) return missing("resources", "Resources");
     var file = safeFile(item.file);
     var download = file
       ? '<p class="lab-actions"><a class="lab-button" href="' + esc(file) + '" download>' + esc(item.fileLabel || "Download") + "</a></p>"
@@ -309,21 +297,21 @@
       return '<a href="' + esc(buildHash("search", "", "", cat.id, "")) + '">' + esc(cat.name) + "</a>";
     }).join("");
     var about = [
-      "ES Venture Lab is driven by the belief that young people should encounter technology, innovation and the world of industry early enough to discover their interests, develop practical abilities and understand the opportunities available to them.",
-      "It is a learning and exposure space designed to introduce young people to relevant and evolving fields, from technology and digital skills to design, entrepreneurship and emerging industries. The library here gathers courses, videos, textbooks, toolkits and research from universities, open publishers and established organisations.",
+      "ES Venture Lab is driven by the belief that young people should encounter technology, entrepreneurship and design early enough to discover their interests, develop practical abilities and understand the opportunities available to them.",
+      "It is a learning and exposure space designed around Technology, Entrepreneurship, and Design & Creativity. The Resources library gathers e-books, external courses, videos, toolkits and research from universities, open publishers and established organisations.",
       "Beyond providing learning materials, Venture Lab seeks to nurture curiosity, creative thinking, confidence and an entrepreneurial mindset. It encourages young people to explore new ideas, understand how industries evolve and begin developing the skills needed to participate in shaping the future.",
       "At its heart, ES Venture Lab is about making early exposure meaningful: helping young people move from curiosity to exploration, from exploration to learning, and from learning towards purposeful opportunities. The Lab does not register learners, sell courses or track progress. Each resource opens with its original publisher."
     ];
     return '<section class="lab-hero">' +
       "<div><p class=\"lab-kicker\">ES International</p><h1>ES Venture Lab</h1>" +
-      '<p class="lab-lead">A learning and exposure space for young people. Explore courses, videos and research on leadership, technology, entrepreneurship, citizenship, design, work and global change.</p>' +
+      '<p class="lab-lead">A learning and exposure space for young people. Explore Technology, Entrepreneurship, and Design &amp; Creativity, alongside ES-developed courses and external learning resources.</p>' +
       searchForm(route, "search") +
       '<nav class="lab-cats" aria-label="Learning categories">' + cats + "</nav></div>" +
       '<figure class="lab-hero-photo"><picture>' +
       '<source srcset="../youth-emp-800.webp" media="(max-width: 799px)" type="image/webp">' +
       '<img src="../youth-emp-1600.webp" alt="Young people at an ES International gathering" width="1600" height="1000">' +
       "</picture></figure></section>" +
-      section("Featured resources", "#/search", featured, "No resources are featured yet.") +
+      section("Featured resources", "#/resources", featured, "No resources are featured yet.") +
       '<section class="lab-section"><div class="lab-section-head"><h2>Recently added</h2></div>' +
       (recent.length ? grid(recent) : empty("Nothing has been added yet.")) +
       "</section>" +
@@ -335,7 +323,6 @@
   function searchView(route) {
     var groups = [
       ["Courses", "courses"],
-      ["Videos", "videos"],
       ["Resources", "resources"]
     ];
     var base = items();
@@ -361,8 +348,6 @@
     var html = "";
     if (route.name === "courses" && route.id) html = courseDetail(route);
     else if (route.name === "courses") html = catalogue(route, "courses", "courses");
-    else if (route.name === "videos" && route.id) html = videoDetail(route);
-    else if (route.name === "videos") html = catalogue(route, "videos", "videos");
     else if (route.name === "resources" && route.id) html = resourceDetail(route);
     else if (route.name === "resources") html = catalogue(route, "resources", "resources");
     else if (route.name === "search") html = searchView(route);
@@ -388,8 +373,7 @@
   }
 
   function markNav(route) {
-    var current = route.name;
-    if (current !== "courses" && current !== "videos" && current !== "resources") current = "home";
+    var current = route.name === "search" ? route.category : route.name;
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (link) {
       if (link.getAttribute("data-nav") === current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
