@@ -25,8 +25,7 @@
 
   function cover(article) {
     return '<figure class="blog-cover-frame"><img class="blog-cover" src="' + escapeHtml(article.coverImage) +
-      '" alt="' + escapeHtml(article.imageAlt) + '" width="1200" height="675" loading="lazy">' +
-      "<figcaption>Photo: Unsplash</figcaption></figure>";
+      '" alt="' + escapeHtml(article.imageAlt) + '" width="1200" height="675" loading="lazy"></figure>';
   }
 
   function formatDate(date) {

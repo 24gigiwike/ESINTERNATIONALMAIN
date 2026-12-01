@@ -2,10 +2,6 @@
    Leave the value as "" to keep the image already on the page.
    Do not use "#" or a made-up address. */
 const ES_IMAGE_URLS = {
-  // HOMEPAGE
-  HOME_MISSION_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture2_rzow9y.jpg",
-  HOME_VISION_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture14_fsb1cm.jpg",
-
   // ABOUT PAGE
   ABOUT_BANNER_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture13_dfddro.jpg",
   ABOUT_WHO_ARE_WE_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture9_nhlfrf.jpg",

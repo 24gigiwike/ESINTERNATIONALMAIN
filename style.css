@@ -575,6 +575,19 @@ button:hover,
   height: 300px;
 }
 
+.mission-img {
+  height: auto;
+}
+
+.mission-collage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  height: 320px;
+}
+
 .mission-img img,
 .vision-img img {
   width: 100%;
@@ -582,6 +595,15 @@ button:hover,
   display: block;
   object-fit: cover;
   border-radius: 10px;
+}
+
+.mission-collage img {
+  min-width: 0;
+  min-height: 0;
+}
+
+.mission-collage img:first-child {
+  grid-row: 1 / span 2;
 }
 
 .vision {
@@ -2351,11 +2373,15 @@ footer li.active {
   }
 
   .sladd-img img,
-  .mission-img img,
   .vision-img img,
   .about-who-img img,
   .about-why-img img {
     height: 240px;
+  }
+
+  .mission-collage {
+    height: 300px;
+    gap: 10px;
   }
 
   .philosophy,
@@ -2414,7 +2440,6 @@ footer li.active {
   }
 
   .sladd-img img,
-  .mission-img img,
   .vision-img img,
   .about-who-img img,
   .about-why-img img,
@@ -2422,6 +2447,11 @@ footer li.active {
   .area-image img,
   .partner-intro-img img {
     height: 210px;
+  }
+
+  .mission-collage {
+    height: 240px;
+    gap: 8px;
   }
 }
 
