@@ -102,6 +102,9 @@
       item.title,
       item.summary,
       item.description,
+      item.courseAbout,
+      item.additionalAbout,
+      item.learningOutcomes,
       item.publisher,
       item.access,
       typeName(item.type),
@@ -139,10 +142,11 @@
     var media = youtubeId
       ? '<img class="lab-thumb" src="https://i.ytimg.com/vi/' + esc(youtubeId) + '/hqdefault.jpg" alt="" width="480" height="360">'
       : '<div class="lab-cover"><span>' + esc(displayType(item)) + "</span><strong>" + esc(item.publisher || "External") + "</strong></div>";
+    var kicker = kind === "courses" ? "" : '<p class="lab-kicker">' + esc(displayType(item)) + "</p>";
     var source = [item.access, item.publisher].filter(Boolean).join(" · ");
     return '<a class="lab-card" href="' + esc(buildHash(kind, item.id)) + '">' +
       media +
-      '<p class="lab-kicker">' + esc(displayType(item)) + "</p>" +
+      kicker +
       "<h3>" + esc(item.title) + "</h3>" +
       "<p>" + esc(item.summary) + "</p>" +
       (source ? '<p class="lab-source">' + esc(source) + "</p>" : "") +
@@ -266,8 +270,19 @@
     var item = byId(items(), route.id);
     if (!item || item.type !== "course" || item.developedBy !== "ES International") return missing("courses", "Courses");
     var materials = (item.materials || []).map(materialLink).join("");
-    var extra = materials ? "<h2>Learning materials</h2><ul class=\"lab-materials\">" + materials + "</ul>" : "";
-    return detailShell(route, item, "courses", "All courses", extra);
+    var learningMaterials = materials ? "<h2>Learning materials</h2><ul class=\"lab-materials\">" + materials + "</ul>" : "";
+    return '<a class="lab-back" href="' + esc(buildHash("courses", "", route.q, route.category, route.type)) + '">All courses</a>' +
+      '<article class="lab-detail lab-course-detail">' +
+      '<p class="lab-kicker">Course · ES International</p>' +
+      "<h1>" + esc(item.title) + "</h1>" +
+      '<section class="lab-course-section"><h2>What the Course Is About</h2><div class="lab-copy">' +
+      "<p>" + esc(item.courseAbout || item.summary) + "</p>" +
+      (item.additionalAbout ? "<p>" + esc(item.additionalAbout) + "</p>" : "") +
+      "</div></section>" +
+      learningMaterials +
+      '<section class="lab-course-section"><h2>What Participants Will Learn</h2><div class="lab-copy"><p>' +
+      esc(item.learningOutcomes || "") +
+      "</p></div></section></article>";
   }
 
   function resourceDetail(route) {
@@ -326,6 +341,7 @@
   }
 
   function searchView(route) {
+    var focusArea = ((content && content.focusAreas) || []).filter(function (area) { return area.id === route.category; })[0];
     var groups = [
       ["Courses", "courses"],
       ["Resources", "resources"]
@@ -337,10 +353,21 @@
       });
       return "<h2>" + esc(group[0]) + "</h2>" + (found.length ? grid(found) : empty(route.q ? "Nothing in " + group[0].toLowerCase() + " matches that search." : "Nothing in " + group[0].toLowerCase() + " for these filters."));
     }).join("");
-    var title = route.category ? categoryName(route.category) : (route.type ? typeName(route.type) : "Search");
+    var title = focusArea ? focusArea.title : (route.category ? categoryName(route.category) : (route.type ? typeName(route.type) : "Search"));
     var lead = route.q ? "Results for “" + route.q + "”." : "Everything currently filed for this view.";
+    var focusContent = focusArea
+      ? '<section class="lab-focus-area" aria-label="' + esc(focusArea.title) + '">' +
+        '<p class="lab-kicker">Focus area</p>' +
+        '<p class="lab-focus-intro">' + esc(focusArea.introduction) + "</p>" +
+        "<h2>" + esc(focusArea.focusLabel) + "</h2>" +
+        '<ul class="lab-focus-points">' + focusArea.points.map(function (point) {
+          return "<li><strong>" + esc(point.title) + ":</strong><span>" + esc(point.description) + "</span></li>";
+        }).join("") + "</ul>" +
+        '<p class="lab-focus-conclusion">' + esc(focusArea.conclusion) + "</p></section>"
+      : "";
     return "<header><p class=\"lab-kicker\">Library</p><h1>" + esc(title) + "</h1>" +
       '<p class="lab-lead">' + esc(lead) + "</p></header>" +
+      focusContent +
       toolbar(route, "search", base) + blocks;
   }
 

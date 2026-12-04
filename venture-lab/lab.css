@@ -532,6 +532,74 @@ button, input { font: inherit; }
 
 .lab-detail { max-width: 46rem; }
 
+.lab-focus-area {
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.lab-focus-intro {
+  max-width: 56rem;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.lab-focus-area h2 {
+  margin: 24px 0 8px;
+  font-size: 1.35rem;
+}
+
+.lab-focus-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-focus-points li {
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lab-focus-points strong,
+.lab-focus-points span { display: block; }
+
+.lab-focus-points strong {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+}
+
+.lab-focus-points span { color: var(--muted); }
+
+.lab-focus-conclusion {
+  max-width: 56rem;
+  margin: 18px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.lab-course-section {
+  max-width: 46rem;
+  margin-top: 28px;
+}
+
+.lab-course-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+
+.lab-course-section + .lab-course-section {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
 .lab-back {
   display: inline-block;
   margin-bottom: 14px;
@@ -758,6 +826,8 @@ button, input { font: inherit; }
   .lab-search input { border-right: 1px solid var(--green); border-bottom: 0; }
 
   .lab-main h1 { font-size: 2rem; }
+
+  .lab-focus-points { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
