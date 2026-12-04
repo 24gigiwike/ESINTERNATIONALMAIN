@@ -11,8 +11,8 @@ const ES_IMAGE_URLS = {
   IMPACT_BANNER_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture7_i1wkgw.jpg",
   IMPACT_MORE_THAN_WHAT_WE_DO_IMAGE_URL: "https://media.broadbrand.com.ng/image/new_picture12_j8pvsy.jpg",
   IMPACT_THRIVE_IMAGE_01_URL: "",
-  IMPACT_THRIVE_IMAGE_02_URL: "https://media.broadbrand.com.ng/image/new_picture4_oaprdt.jpg",
-  IMPACT_THRIVE_IMAGE_03_URL: "https://media.broadbrand.com.ng/image/new_picture1_avem7r.jpg",
+  IMPACT_THRIVE_IMAGE_02_URL: "https://media.broadbrand.com.ng/image/creativity.JPG",
+  IMPACT_THRIVE_IMAGE_03_URL: "https://media.broadbrand.com.ng/image/candhimpact.JPG",
 
   // PARTNERSHIP PAGE
   PARTNERSHIP_BANNER_IMAGE_URL: "https://media.broadbrand.com.ng/image/picture5_ygig3c.jpg",
