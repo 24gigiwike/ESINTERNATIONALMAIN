@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Photos - ES International</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <button class="nav-backdrop" type="button" tabindex="-1" aria-label="Close menu"></button>
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="ES International">
+        <img src="https://res.cloudinary.com/ytqwaayr/image/upload/f_auto,q_auto,w_160/v1791012671/transparent-color-logo.png" alt="ES International" width="1913" height="680" decoding="async">
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul class="navlink">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="impact.html">Impact</a></li>
+          <li><a href="partnership.html">Partnership</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="nav-donate" href="donate.html">Donate</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="all-photos">
+    <section class="all-photos-intro" aria-labelledby="all-photos-title">
+      <p class="kicker">Moments that move us</p>
+      <h1 id="all-photos-title">All Photos</h1>
+      <p>A collection of the people, programmes, and shared moments that make ES International.</p>
+    </section>
+    <section class="all-photos-content" aria-label="ES International photographs">
+      <p class="all-photos-status" id="gallery-status" role="status" aria-live="polite">Loading photographs...</p>
+      <ul class="all-photos-grid" id="gallery-grid"></ul>
+    </section>
+  </main>
+
+  <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photograph viewer">
+    <div class="photo-lightbox-toolbar">
+      <button class="photo-lightbox-control" id="photo-previous" type="button" aria-label="Previous photograph">Previous</button>
+      <button class="photo-lightbox-control photo-lightbox-close" id="photo-close" type="button" aria-label="Close photograph">Close</button>
+      <button class="photo-lightbox-control" id="photo-next" type="button" aria-label="Next photograph">Next</button>
+    </div>
+    <figure>
+      <img id="lightbox-image" alt="" hidden>
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <footer class="all-photos-footer">
+    <a class="all-photos-footer-brand" href="index.html">ES INTERNATIONAL</a>
+    <p>Developing young minds. Building ethical leaders. Creating the future Africa deserves.</p>
+    <a href="impact.html">Our Impact</a>
+  </footer>
+
+  <script src="site.js" defer></script>
+  <script src="gallery.js" defer></script>
+</body>
+
+</html>
