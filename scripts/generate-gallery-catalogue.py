@@ -17,7 +17,12 @@ from pathlib import Path
 BUCKET = "broadbrand-client-media"
 PREFIX = "esgallery/"
 PUBLIC_IMAGE_BASE = "https://media.broadbrand.com.ng/esgallery/"
-FILENAME_PATTERN = re.compile(
+SUPPORTED_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "gif", "avif"}
+YEAR_FIRST_FILENAME_PATTERN = re.compile(
+    r"^(?P<year>\d{4})-(?P<image_number>\d+)\.(?P<extension>jpe?g|png|webp|gif|avif)$",
+    re.IGNORECASE,
+)
+LEGACY_FILENAME_PATTERN = re.compile(
     r"^es(?P<image_number>\d+)-(?P<year>\d{4})\.(?P<extension>jpe?g|png|webp|gif|avif)$",
     re.IGNORECASE,
 )
@@ -171,7 +176,7 @@ def catalogue_from_keys(keys, public_image_base=PUBLIC_IMAGE_BASE):
         filename = key[len(PREFIX):]
         if "/" in filename:
             continue
-        match = FILENAME_PATTERN.fullmatch(filename)
+        match = YEAR_FIRST_FILENAME_PATTERN.fullmatch(filename) or LEGACY_FILENAME_PATTERN.fullmatch(filename)
         if not match:
             continue
         image_number = int(match.group("image_number"))
@@ -182,10 +187,24 @@ def catalogue_from_keys(keys, public_image_base=PUBLIC_IMAGE_BASE):
                 "filename": filename,
                 "year": year,
                 "image_number": image_number,
-                "alt": "ES International programme photograph " + str(image_number) + " from " + str(year),
             }
         )
     return sorted(photos, key=lambda photo: (-photo["year"], photo["image_number"], photo["filename"]))
+
+
+def unsupported_image_keys(keys):
+    unsupported = []
+    for key in keys:
+        if not key.startswith(PREFIX):
+            continue
+        filename = key[len(PREFIX):]
+        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+        if extension in SUPPORTED_EXTENSIONS and not (
+            YEAR_FIRST_FILENAME_PATTERN.fullmatch(filename)
+            or LEGACY_FILENAME_PATTERN.fullmatch(filename)
+        ):
+            unsupported.append(key)
+    return unsupported
 
 
 def main():
@@ -212,13 +231,26 @@ def main():
         return 2
 
     try:
-        photos = catalogue_from_keys(list_gallery_keys(account_id, access_key, secret_key))
+        keys = list_gallery_keys(account_id, access_key, secret_key)
+        photos = catalogue_from_keys(keys)
+        unsupported = unsupported_image_keys(keys)
         OUTPUT_PATH.write_text(json.dumps(photos, indent=2) + "\n", encoding="utf-8")
     except (OSError, urllib.error.URLError, ET.ParseError, RuntimeError, ValueError) as error:
         print("Could not generate the gallery catalogue: " + str(error), file=sys.stderr)
         return 1
 
-    print("Wrote " + str(len(photos)) + " photographs to " + str(OUTPUT_PATH))
+    print(
+        "Discovered "
+        + str(len(photos) + len(unsupported))
+        + " supported image files; generated "
+        + str(len(photos))
+        + " catalogue entries."
+    )
+    if unsupported:
+        print("Could not include these supported image files:")
+        for key in unsupported:
+            print("  " + key)
+    print("Wrote catalogue to " + str(OUTPUT_PATH))
     return 0
 
 

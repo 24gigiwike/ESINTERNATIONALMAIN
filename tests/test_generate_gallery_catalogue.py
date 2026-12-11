@@ -43,31 +43,43 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(environment["R2_ACCESS_KEY_ID"], "file-access-key")
         self.assertEqual(environment["R2_SECRET_ACCESS_KEY"], "file-secret-key")
 
-    def test_filters_parses_and_sorts_current_and_future_years(self):
+    def test_parses_both_filename_formats_and_sorts_years_and_numbers(self):
         catalogue = CATALOGUE.catalogue_from_keys(
             [
-                "esgallery/es10-2025.jpg",
-                "esgallery/es2-2026.JPG",
-                "esgallery/es1-2026.JPG",
-                "esgallery/es3-2027.PNG",
+                "esgallery/2025-10.jpg",
+                "esgallery/2026-2.JPG",
+                "esgallery/2026-1.JPG",
+                "esgallery/2022-1.jpeg",
+                "esgallery/2021-0.jpg",
                 "esgallery/es1-2024.jpg",
                 "esgallery/notes.txt",
-                "esgallery/nested/es4-2027.jpg",
-                "elsewhere/es9-2028.jpg",
+                "elsewhere/2027-1.jpg",
             ]
         )
 
         self.assertEqual(
             [(photo["year"], photo["image_number"]) for photo in catalogue],
-            [(2027, 3), (2026, 1), (2026, 2), (2025, 10), (2024, 1)],
+            [(2026, 1), (2026, 2), (2025, 10), (2024, 1), (2022, 1), (2021, 0)],
         )
-        self.assertEqual(catalogue[0]["filename"], "es3-2027.PNG")
-        self.assertEqual(catalogue[1]["filename"], "es1-2026.JPG")
+        self.assertEqual(catalogue[0]["filename"], "2026-1.JPG")
         self.assertEqual(
-            catalogue[1]["url"],
-            "https://media.broadbrand.com.ng/esgallery/es1-2026.JPG",
+            catalogue[0]["url"],
+            "https://media.broadbrand.com.ng/esgallery/2026-1.JPG",
         )
-        self.assertEqual(catalogue[1]["alt"], "ES International programme photograph 1 from 2026")
+        self.assertNotIn("alt", catalogue[0])
+
+    def test_reports_supported_images_with_unrecognized_names(self):
+        self.assertEqual(
+            CATALOGUE.unsupported_image_keys(
+                [
+                    "esgallery/2026-1.jpg",
+                    "esgallery/new-photo.PNG",
+                    "esgallery/notes.txt",
+                    "esgallery/nested/2025-1.jpg",
+                ]
+            ),
+            ["esgallery/new-photo.PNG", "esgallery/nested/2025-1.jpg"],
+        )
 
 
 if __name__ == "__main__":

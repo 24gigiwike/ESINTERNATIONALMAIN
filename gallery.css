@@ -174,12 +174,6 @@
   display: none;
 }
 
-.photo-lightbox figcaption {
-  padding-top: 10px;
-  color: #edf2ed;
-  text-align: center;
-}
-
 .all-photos-footer {
   display: flex;
   flex-wrap: wrap;

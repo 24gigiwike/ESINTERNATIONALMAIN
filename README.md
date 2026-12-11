@@ -24,6 +24,6 @@ python scripts\generate-gallery-catalogue.py
 
 The generator loads `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` from the root `.env` file (existing process environment variables take precedence). It makes read-only object-list requests for `broadbrand-client-media/esgallery/`, and writes the catalogue locally. It uses the confirmed public image base URL `https://media.broadbrand.com.ng/esgallery/`. Do not put R2 credentials in frontend files or commit them.
 
-Catalogue entries preserve original filename and extension case, and include supported `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, and `.avif` images matching `es<number>-<year>`.
+Catalogue entries preserve original filename and extension case, and include supported `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, and `.avif` images named `<year>-<number>` or in the legacy `es<number>-<year>` format. They are ordered by descending year and ascending numeric identifier. Captions are not generated or displayed.
 
 

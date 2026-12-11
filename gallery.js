@@ -5,7 +5,6 @@
   if (!grid || !status || !dialog || typeof dialog.showModal !== "function") return;
 
   var lightboxImage = document.getElementById("lightbox-image");
-  var caption = document.getElementById("lightbox-caption");
   var closeButton = document.getElementById("photo-close");
   var previousButton = document.getElementById("photo-previous");
   var nextButton = document.getElementById("photo-next");
@@ -17,9 +16,8 @@
     activeIndex = (index + photos.length) % photos.length;
     var photo = photos[activeIndex];
     lightboxImage.src = photo.url;
-    lightboxImage.alt = photo.alt;
+    lightboxImage.alt = "";
     lightboxImage.hidden = false;
-    caption.textContent = photo.alt;
   }
 
   function openPhoto(index) {
@@ -53,9 +51,9 @@
       entry.className = "all-photos-entry";
       button.className = "all-photos-button";
       button.type = "button";
-      button.setAttribute("aria-label", "View photograph: " + photo.alt);
+      button.setAttribute("aria-label", "View photograph");
       image.src = photo.url;
-      image.alt = photo.alt;
+      image.alt = "";
       image.width = 960;
       image.height = 720;
       image.loading = "lazy";
@@ -107,6 +105,5 @@
     lightboxImage.removeAttribute("src");
     lightboxImage.alt = "";
     lightboxImage.hidden = true;
-    caption.textContent = "";
   });
 })();
